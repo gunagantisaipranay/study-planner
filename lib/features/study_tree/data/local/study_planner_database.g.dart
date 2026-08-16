@@ -518,16 +518,495 @@ class StudyItemTableCompanion extends UpdateCompanion<StudyItemTableData> {
   }
 }
 
+class $AttachmentTableTable extends AttachmentTable
+    with TableInfo<$AttachmentTableTable, AttachmentTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AttachmentTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _studyItemIdMeta = const VerificationMeta(
+    'studyItemId',
+  );
+  @override
+  late final GeneratedColumn<String> studyItemId = GeneratedColumn<String>(
+    'study_item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES study_item_table (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileTypeMeta = const VerificationMeta(
+    'fileType',
+  );
+  @override
+  late final GeneratedColumn<String> fileType = GeneratedColumn<String>(
+    'file_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileSizeMeta = const VerificationMeta(
+    'fileSize',
+  );
+  @override
+  late final GeneratedColumn<int> fileSize = GeneratedColumn<int>(
+    'file_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    studyItemId,
+    fileName,
+    filePath,
+    fileType,
+    fileSize,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'attachment_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AttachmentTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('study_item_id')) {
+      context.handle(
+        _studyItemIdMeta,
+        studyItemId.isAcceptableOrUnknown(
+          data['study_item_id']!,
+          _studyItemIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_studyItemIdMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('file_type')) {
+      context.handle(
+        _fileTypeMeta,
+        fileType.isAcceptableOrUnknown(data['file_type']!, _fileTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileTypeMeta);
+    }
+    if (data.containsKey('file_size')) {
+      context.handle(
+        _fileSizeMeta,
+        fileSize.isAcceptableOrUnknown(data['file_size']!, _fileSizeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileSizeMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AttachmentTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AttachmentTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      studyItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}study_item_id'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      fileType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_type'],
+      )!,
+      fileSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_size'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AttachmentTableTable createAlias(String alias) {
+    return $AttachmentTableTable(attachedDatabase, alias);
+  }
+}
+
+class AttachmentTableData extends DataClass
+    implements Insertable<AttachmentTableData> {
+  final int id;
+  final String studyItemId;
+  final String fileName;
+  final String filePath;
+  final String fileType;
+  final int fileSize;
+  final DateTime createdAt;
+  const AttachmentTableData({
+    required this.id,
+    required this.studyItemId,
+    required this.fileName,
+    required this.filePath,
+    required this.fileType,
+    required this.fileSize,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['study_item_id'] = Variable<String>(studyItemId);
+    map['file_name'] = Variable<String>(fileName);
+    map['file_path'] = Variable<String>(filePath);
+    map['file_type'] = Variable<String>(fileType);
+    map['file_size'] = Variable<int>(fileSize);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  AttachmentTableCompanion toCompanion(bool nullToAbsent) {
+    return AttachmentTableCompanion(
+      id: Value(id),
+      studyItemId: Value(studyItemId),
+      fileName: Value(fileName),
+      filePath: Value(filePath),
+      fileType: Value(fileType),
+      fileSize: Value(fileSize),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AttachmentTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AttachmentTableData(
+      id: serializer.fromJson<int>(json['id']),
+      studyItemId: serializer.fromJson<String>(json['studyItemId']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      fileType: serializer.fromJson<String>(json['fileType']),
+      fileSize: serializer.fromJson<int>(json['fileSize']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'studyItemId': serializer.toJson<String>(studyItemId),
+      'fileName': serializer.toJson<String>(fileName),
+      'filePath': serializer.toJson<String>(filePath),
+      'fileType': serializer.toJson<String>(fileType),
+      'fileSize': serializer.toJson<int>(fileSize),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  AttachmentTableData copyWith({
+    int? id,
+    String? studyItemId,
+    String? fileName,
+    String? filePath,
+    String? fileType,
+    int? fileSize,
+    DateTime? createdAt,
+  }) => AttachmentTableData(
+    id: id ?? this.id,
+    studyItemId: studyItemId ?? this.studyItemId,
+    fileName: fileName ?? this.fileName,
+    filePath: filePath ?? this.filePath,
+    fileType: fileType ?? this.fileType,
+    fileSize: fileSize ?? this.fileSize,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  AttachmentTableData copyWithCompanion(AttachmentTableCompanion data) {
+    return AttachmentTableData(
+      id: data.id.present ? data.id.value : this.id,
+      studyItemId: data.studyItemId.present
+          ? data.studyItemId.value
+          : this.studyItemId,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      fileType: data.fileType.present ? data.fileType.value : this.fileType,
+      fileSize: data.fileSize.present ? data.fileSize.value : this.fileSize,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentTableData(')
+          ..write('id: $id, ')
+          ..write('studyItemId: $studyItemId, ')
+          ..write('fileName: $fileName, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileType: $fileType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    studyItemId,
+    fileName,
+    filePath,
+    fileType,
+    fileSize,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AttachmentTableData &&
+          other.id == this.id &&
+          other.studyItemId == this.studyItemId &&
+          other.fileName == this.fileName &&
+          other.filePath == this.filePath &&
+          other.fileType == this.fileType &&
+          other.fileSize == this.fileSize &&
+          other.createdAt == this.createdAt);
+}
+
+class AttachmentTableCompanion extends UpdateCompanion<AttachmentTableData> {
+  final Value<int> id;
+  final Value<String> studyItemId;
+  final Value<String> fileName;
+  final Value<String> filePath;
+  final Value<String> fileType;
+  final Value<int> fileSize;
+  final Value<DateTime> createdAt;
+  const AttachmentTableCompanion({
+    this.id = const Value.absent(),
+    this.studyItemId = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.fileType = const Value.absent(),
+    this.fileSize = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  AttachmentTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String studyItemId,
+    required String fileName,
+    required String filePath,
+    required String fileType,
+    required int fileSize,
+    required DateTime createdAt,
+  }) : studyItemId = Value(studyItemId),
+       fileName = Value(fileName),
+       filePath = Value(filePath),
+       fileType = Value(fileType),
+       fileSize = Value(fileSize),
+       createdAt = Value(createdAt);
+  static Insertable<AttachmentTableData> custom({
+    Expression<int>? id,
+    Expression<String>? studyItemId,
+    Expression<String>? fileName,
+    Expression<String>? filePath,
+    Expression<String>? fileType,
+    Expression<int>? fileSize,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (studyItemId != null) 'study_item_id': studyItemId,
+      if (fileName != null) 'file_name': fileName,
+      if (filePath != null) 'file_path': filePath,
+      if (fileType != null) 'file_type': fileType,
+      if (fileSize != null) 'file_size': fileSize,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  AttachmentTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? studyItemId,
+    Value<String>? fileName,
+    Value<String>? filePath,
+    Value<String>? fileType,
+    Value<int>? fileSize,
+    Value<DateTime>? createdAt,
+  }) {
+    return AttachmentTableCompanion(
+      id: id ?? this.id,
+      studyItemId: studyItemId ?? this.studyItemId,
+      fileName: fileName ?? this.fileName,
+      filePath: filePath ?? this.filePath,
+      fileType: fileType ?? this.fileType,
+      fileSize: fileSize ?? this.fileSize,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (studyItemId.present) {
+      map['study_item_id'] = Variable<String>(studyItemId.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (fileType.present) {
+      map['file_type'] = Variable<String>(fileType.value);
+    }
+    if (fileSize.present) {
+      map['file_size'] = Variable<int>(fileSize.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentTableCompanion(')
+          ..write('id: $id, ')
+          ..write('studyItemId: $studyItemId, ')
+          ..write('fileName: $fileName, ')
+          ..write('filePath: $filePath, ')
+          ..write('fileType: $fileType, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$StudyPlannerDatabase extends GeneratedDatabase {
   _$StudyPlannerDatabase(QueryExecutor e) : super(e);
   $StudyPlannerDatabaseManager get managers =>
       $StudyPlannerDatabaseManager(this);
   late final $StudyItemTableTable studyItemTable = $StudyItemTableTable(this);
+  late final $AttachmentTableTable attachmentTable = $AttachmentTableTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [studyItemTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    studyItemTable,
+    attachmentTable,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'study_item_table',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('attachment_table', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$StudyItemTableTableCreateCompanionBuilder =
@@ -583,6 +1062,27 @@ final class $$StudyItemTableTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$AttachmentTableTable, List<AttachmentTableData>>
+  _attachmentTableRefsTable(_$StudyPlannerDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.attachmentTable,
+        aliasName: 'study_item_table__id__attachment_table__study_item_id',
+      );
+
+  $$AttachmentTableTableProcessedTableManager get attachmentTableRefs {
+    final manager = $$AttachmentTableTableTableManager(
+      $_db,
+      $_db.attachmentTable,
+    ).filter((f) => f.studyItemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _attachmentTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -652,6 +1152,31 @@ class $$StudyItemTableTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> attachmentTableRefs(
+    Expression<bool> Function($$AttachmentTableTableFilterComposer f) f,
+  ) {
+    final $$AttachmentTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.attachmentTable,
+      getReferencedColumn: (t) => t.studyItemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AttachmentTableTableFilterComposer(
+            $db: $db,
+            $table: $db.attachmentTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -777,6 +1302,31 @@ class $$StudyItemTableTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> attachmentTableRefs<T extends Object>(
+    Expression<T> Function($$AttachmentTableTableAnnotationComposer a) f,
+  ) {
+    final $$AttachmentTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.attachmentTable,
+      getReferencedColumn: (t) => t.studyItemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AttachmentTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.attachmentTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$StudyItemTableTableTableManager
@@ -792,7 +1342,7 @@ class $$StudyItemTableTableTableManager
           $$StudyItemTableTableUpdateCompanionBuilder,
           (StudyItemTableData, $$StudyItemTableTableReferences),
           StudyItemTableData,
-          PrefetchHooks Function({bool parentId})
+          PrefetchHooks Function({bool parentId, bool attachmentTableRefs})
         > {
   $$StudyItemTableTableTableManager(
     _$StudyPlannerDatabase db,
@@ -859,7 +1409,391 @@ class $$StudyItemTableTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({parentId = false}) {
+          prefetchHooksCallback:
+              ({parentId = false, attachmentTableRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (attachmentTableRefs) db.attachmentTable,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (parentId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.parentId,
+                            referencedTable: $$StudyItemTableTableReferences
+                                ._parentIdTable(db),
+                            referencedColumn: $$StudyItemTableTableReferences
+                                ._parentIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (attachmentTableRefs)
+                        await $_getPrefetchedData<
+                          StudyItemTableData,
+                          $StudyItemTableTable,
+                          AttachmentTableData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StudyItemTableTableReferences
+                              ._attachmentTableRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StudyItemTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).attachmentTableRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.studyItemId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$StudyItemTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$StudyPlannerDatabase,
+      $StudyItemTableTable,
+      StudyItemTableData,
+      $$StudyItemTableTableFilterComposer,
+      $$StudyItemTableTableOrderingComposer,
+      $$StudyItemTableTableAnnotationComposer,
+      $$StudyItemTableTableCreateCompanionBuilder,
+      $$StudyItemTableTableUpdateCompanionBuilder,
+      (StudyItemTableData, $$StudyItemTableTableReferences),
+      StudyItemTableData,
+      PrefetchHooks Function({bool parentId, bool attachmentTableRefs})
+    >;
+typedef $$AttachmentTableTableCreateCompanionBuilder =
+    AttachmentTableCompanion Function({
+      Value<int> id,
+      required String studyItemId,
+      required String fileName,
+      required String filePath,
+      required String fileType,
+      required int fileSize,
+      required DateTime createdAt,
+    });
+typedef $$AttachmentTableTableUpdateCompanionBuilder =
+    AttachmentTableCompanion Function({
+      Value<int> id,
+      Value<String> studyItemId,
+      Value<String> fileName,
+      Value<String> filePath,
+      Value<String> fileType,
+      Value<int> fileSize,
+      Value<DateTime> createdAt,
+    });
+
+final class $$AttachmentTableTableReferences
+    extends
+        BaseReferences<
+          _$StudyPlannerDatabase,
+          $AttachmentTableTable,
+          AttachmentTableData
+        > {
+  $$AttachmentTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StudyItemTableTable _studyItemIdTable(_$StudyPlannerDatabase db) => db
+      .studyItemTable
+      .createAlias('attachment_table__study_item_id__study_item_table__id');
+
+  $$StudyItemTableTableProcessedTableManager get studyItemId {
+    final $_column = $_itemColumn<String>('study_item_id')!;
+
+    final manager = $$StudyItemTableTableTableManager(
+      $_db,
+      $_db.studyItemTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_studyItemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AttachmentTableTableFilterComposer
+    extends Composer<_$StudyPlannerDatabase, $AttachmentTableTable> {
+  $$AttachmentTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileType => $composableBuilder(
+    column: $table.fileType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StudyItemTableTableFilterComposer get studyItemId {
+    final $$StudyItemTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studyItemId,
+      referencedTable: $db.studyItemTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudyItemTableTableFilterComposer(
+            $db: $db,
+            $table: $db.studyItemTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AttachmentTableTableOrderingComposer
+    extends Composer<_$StudyPlannerDatabase, $AttachmentTableTable> {
+  $$AttachmentTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileType => $composableBuilder(
+    column: $table.fileType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StudyItemTableTableOrderingComposer get studyItemId {
+    final $$StudyItemTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studyItemId,
+      referencedTable: $db.studyItemTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudyItemTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.studyItemTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AttachmentTableTableAnnotationComposer
+    extends Composer<_$StudyPlannerDatabase, $AttachmentTableTable> {
+  $$AttachmentTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<String> get fileType =>
+      $composableBuilder(column: $table.fileType, builder: (column) => column);
+
+  GeneratedColumn<int> get fileSize =>
+      $composableBuilder(column: $table.fileSize, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$StudyItemTableTableAnnotationComposer get studyItemId {
+    final $$StudyItemTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studyItemId,
+      referencedTable: $db.studyItemTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudyItemTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.studyItemTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AttachmentTableTableTableManager
+    extends
+        RootTableManager<
+          _$StudyPlannerDatabase,
+          $AttachmentTableTable,
+          AttachmentTableData,
+          $$AttachmentTableTableFilterComposer,
+          $$AttachmentTableTableOrderingComposer,
+          $$AttachmentTableTableAnnotationComposer,
+          $$AttachmentTableTableCreateCompanionBuilder,
+          $$AttachmentTableTableUpdateCompanionBuilder,
+          (AttachmentTableData, $$AttachmentTableTableReferences),
+          AttachmentTableData,
+          PrefetchHooks Function({bool studyItemId})
+        > {
+  $$AttachmentTableTableTableManager(
+    _$StudyPlannerDatabase db,
+    $AttachmentTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AttachmentTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AttachmentTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AttachmentTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> studyItemId = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<String> fileType = const Value.absent(),
+                Value<int> fileSize = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => AttachmentTableCompanion(
+                id: id,
+                studyItemId: studyItemId,
+                fileName: fileName,
+                filePath: filePath,
+                fileType: fileType,
+                fileSize: fileSize,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String studyItemId,
+                required String fileName,
+                required String filePath,
+                required String fileType,
+                required int fileSize,
+                required DateTime createdAt,
+              }) => AttachmentTableCompanion.insert(
+                id: id,
+                studyItemId: studyItemId,
+                fileName: fileName,
+                filePath: filePath,
+                fileType: fileType,
+                fileSize: fileSize,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$AttachmentTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({studyItemId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -879,14 +1813,14 @@ class $$StudyItemTableTableTableManager
                       dynamic
                     >
                   >(state) {
-                    if (parentId) {
+                    if (studyItemId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.parentId,
-                        referencedTable: $$StudyItemTableTableReferences
-                            ._parentIdTable(db),
-                        referencedColumn: $$StudyItemTableTableReferences
-                            ._parentIdTable(db)
+                        currentColumn: table.studyItemId,
+                        referencedTable: $$AttachmentTableTableReferences
+                            ._studyItemIdTable(db),
+                        referencedColumn: $$AttachmentTableTableReferences
+                            ._studyItemIdTable(db)
                             .id,
                       ) as T;
                     }
@@ -902,19 +1836,19 @@ class $$StudyItemTableTableTableManager
       );
 }
 
-typedef $$StudyItemTableTableProcessedTableManager =
+typedef $$AttachmentTableTableProcessedTableManager =
     ProcessedTableManager<
       _$StudyPlannerDatabase,
-      $StudyItemTableTable,
-      StudyItemTableData,
-      $$StudyItemTableTableFilterComposer,
-      $$StudyItemTableTableOrderingComposer,
-      $$StudyItemTableTableAnnotationComposer,
-      $$StudyItemTableTableCreateCompanionBuilder,
-      $$StudyItemTableTableUpdateCompanionBuilder,
-      (StudyItemTableData, $$StudyItemTableTableReferences),
-      StudyItemTableData,
-      PrefetchHooks Function({bool parentId})
+      $AttachmentTableTable,
+      AttachmentTableData,
+      $$AttachmentTableTableFilterComposer,
+      $$AttachmentTableTableOrderingComposer,
+      $$AttachmentTableTableAnnotationComposer,
+      $$AttachmentTableTableCreateCompanionBuilder,
+      $$AttachmentTableTableUpdateCompanionBuilder,
+      (AttachmentTableData, $$AttachmentTableTableReferences),
+      AttachmentTableData,
+      PrefetchHooks Function({bool studyItemId})
     >;
 
 class $StudyPlannerDatabaseManager {
@@ -922,4 +1856,6 @@ class $StudyPlannerDatabaseManager {
   $StudyPlannerDatabaseManager(this._db);
   $$StudyItemTableTableTableManager get studyItemTable =>
       $$StudyItemTableTableTableManager(_db, _db.studyItemTable);
+  $$AttachmentTableTableTableManager get attachmentTable =>
+      $$AttachmentTableTableTableManager(_db, _db.attachmentTable);
 }
